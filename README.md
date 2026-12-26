@@ -1,22 +1,139 @@
-# 💫 About Me:
-🎓 2nd Year BTECH AI & ML Student<br>💻 Practicing DSA & problem solving<br>🐍 Learning Python, Java, C and C++<br>🤖 Exploring AI & Machine Learning<br>🚀 Building projects and learning consistently<br>📚 Improving my coding skills every day
+Cat & Dog Image Classification Using CNN
 
+**PawVision** is a deep learning project that classifies images of cats and dogs using a custom Convolutional Neural Network (CNN) built with **PyTorch**. The model learns visual features from images and predicts whether an uploaded image contains a cat or a dog.
 
-## 🌐 Socials:
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-%230077B5.svg?logo=linkedin&logoColor=white)](https://linkedin.com/in/krishnapriya_1102) 
+## 🎯 Project Objective
 
-# 💻 Tech Stack:
-![C](https://img.shields.io/badge/c-%2300599C.svg?style=for-the-badge&logo=c&logoColor=white) ![C++](https://img.shields.io/badge/c++-%2300599C.svg?style=for-the-badge&logo=c%2B%2B&logoColor=white) ![Java](https://img.shields.io/badge/java-%23ED8B00.svg?style=for-the-badge&logo=openjdk&logoColor=white) ![Python](https://img.shields.io/badge/python-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54) ![AWS](https://img.shields.io/badge/AWS-%23FF9900.svg?style=for-the-badge&logo=amazon-aws&logoColor=white) ![MySQL](https://img.shields.io/badge/mysql-4479A1.svg?style=for-the-badge&logo=mysql&logoColor=white) ![AmazonDynamoDB](https://img.shields.io/badge/Amazon%20DynamoDB-4053D6?style=for-the-badge&logo=Amazon%20DynamoDB&logoColor=white) ![Adobe](https://img.shields.io/badge/adobe-%23FF0000.svg?style=for-the-badge&logo=adobe&logoColor=white) ![Adobe Acrobat Reader](https://img.shields.io/badge/Adobe%20Acrobat%20Reader-EC1C24.svg?style=for-the-badge&logo=Adobe%20Acrobat%20Reader&logoColor=white) ![Canva](https://img.shields.io/badge/Canva-%2300C4CC.svg?style=for-the-badge&logo=Canva&logoColor=white) ![TensorFlow](https://img.shields.io/badge/TensorFlow-%23FF6F00.svg?style=for-the-badge&logo=TensorFlow&logoColor=white) ![Pandas](https://img.shields.io/badge/pandas-%23150458.svg?style=for-the-badge&logo=pandas&logoColor=white) ![NumPy](https://img.shields.io/badge/numpy-%23013243.svg?style=for-the-badge&logo=numpy&logoColor=white) ![Matplotlib](https://img.shields.io/badge/Matplotlib-%23ffffff.svg?style=for-the-badge&logo=Matplotlib&logoColor=black) ![GitHub](https://img.shields.io/badge/github-%23121011.svg?style=for-the-badge&logo=github&logoColor=white)
-# 📊 GitHub Stats:
+The objective is to develop an image classification model using CNN architecture and understand the complete deep learning workflow, from dataset preprocessing to model training, evaluation, and prediction.
 
-![](https://streak-stats.demolab.com/?user=krishnapriya_1102&theme=dark&hide_border=false)<br/>
+## 📊 Dataset
 
-## 🌐 Socials:
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-%230077B5.svg?logo=linkedin&logoColor=white)](https://linkedin.com/in/krishnapriya_1102) 
-[![Portfolio](https://img.shields.io/badge/Portfolio-%23000000.svg?style=for-the-badge&logo=firefox&logoColor=white)](https://your-portfolio-link.com)
-[![Resume](https://img.shields.io/badge/Resume-%23FF5722.svg?style=for-the-badge&logo=readdotcv&logoColor=white)](https://your-resume-link.com)
+- **Dataset:** [Microsoft Cats vs Dogs Dataset](https://www.kaggle.com/datasets/shaunthesheep/microsoft-catsvsdogs-dataset)
+- **Classes:** Cat and Dog
+- **Image format:** RGB
+- **Input image dimensions:** 128 × 128 pixels
+- **Dataset split:** 80% Training, 10% Validation, 10% Testing
 
-### ✍️ Dev Quote
-![](https://quotes-github-readme.vercel.app/api?type=horizontal&theme=radical)
+Invalid or corrupted images are filtered during dataset preparation.
 
+## 🧠 CNN Architecture
 
+A custom CNN architecture is implemented using PyTorch.
+
+| Layer | Configuration |
+|---|---|
+| Input | 128 × 128 × 3 |
+| Conv Layer 1 | 32 filters, 3 × 3 |
+| Activation | ReLU |
+| Max Pooling | 2 × 2 |
+| Conv Layer 2 | 64 filters, 3 × 3 |
+| Activation | ReLU |
+| Max Pooling | 2 × 2 |
+| Conv Layer 3 | 128 filters, 3 × 3 |
+| Activation | ReLU |
+| Max Pooling | 2 × 2 |
+| Flatten | Feature vector |
+| Fully Connected | 256 neurons |
+| Dropout | 0.5 |
+| Output | 2 classes (Cat / Dog) |
+
+## ⚙️ Technologies & Libraries
+
+- Python
+- PyTorch
+- Torchvision
+- NumPy
+- Matplotlib
+- Seaborn
+- Scikit-learn
+- Pillow
+- Google Colab
+
+## 🚀 Model Training
+
+The model is trained using the following configuration:
+
+| Parameter | Value |
+|---|---|
+| Optimizer | Adam |
+| Loss Function | Cross Entropy Loss |
+| Learning Rate | 0.001 |
+| Batch Size | 32 |
+| Epochs | 10 |
+| Execution Environment | Google Colab GPU |
+
+## 📈 Model Evaluation
+
+The model's performance is evaluated using:
+
+- Accuracy
+- Precision
+- Recall
+- F1-score
+- Confusion Matrix
+- Training and Validation Loss
+- Training and Validation Accuracy
+
+## 🔍 Image Prediction
+
+The trained model accepts a new image as input and predicts whether it belongs to the Cat or Dog class.
+
+The prediction pipeline includes:
+1. Loading the input image.
+2. Resizing and normalizing the image.
+3. Passing it through the trained CNN.
+4. Generating class probabilities using Softmax.
+5. Displaying the predicted class and confidence score.
+
+## 📁 Project Structure
+
+```text
+cats-dogs-cnn/
+│
+├── PawVision_CNN_Classification.ipynb
+├── README.md
+└── pawvision_cnn.pth
+```
+
+*The trained model file is optional and may be stored separately rather than committed to GitHub.*
+
+## ▶️ How to Run
+
+1. Clone this repository:
+
+   ```bash
+   git clone https://github.com/gauthamkrishna-coder/cats-dogs-cnn.git
+   ```
+
+2. Open the notebook using Google Colab.
+
+3. Install the required dependencies.
+
+4. Download the dataset using KaggleHub.
+
+5. Execute the notebook cells sequentially.
+
+6. Train and evaluate the CNN model.
+
+7. Upload a new image to test the prediction.
+
+## 🔮 Future Improvements
+
+- Implement data augmentation to improve generalization.
+- Experiment with different CNN architectures.
+- Apply transfer learning using ResNet18 or VGG16.
+- Optimize hyperparameters to improve performance.
+- Develop a web-based interface using Streamlit.
+- Deploy the trained model for real-time image classification.
+
+## 👨‍💻 Author
+
+**Gautham Krishna**
+
+B.Tech – Artificial Intelligence and Machine Learning
+
+[GitHub Profile](https://github.com/gauthamkrishna-coder)
+
+---
+
+⭐ If you find this project interesting, consider giving the repository a star!
